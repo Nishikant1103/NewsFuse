@@ -1,66 +1,128 @@
 package com.example.newsfuse.datasource.remote
 
 import android.util.Log
-import com.example.newsfuse.datasource.data.News
 import com.example.newsfuse.datasource.data.RemoteNews
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 import org.jsoup.parser.Parser
-import org.jsoup.select.Elements
 import java.net.URL
 
 /**
- * Data source for fetching news articles from a remote RSS feed URL.
+ * Enhanced Data source for fetching news articles from various RSS and Atom feed formats.
  *
- * This class is responsible for parsing RSS feeds using Jsoup and converting them into a set of [News] objects.
+ * This class uses robust fallback logic to handle the structural differences across various
+ * news providers and feed standards.
  */
 class NewsDataSource {
 
     /**
-     * Fetches news articles from the given RSS feed URL.
+     * Fetches news articles from the given feed URL.
      *
-     * @param rssFeedUrl The URL of the RSS feed to fetch news from.
-     * @return [Result.success] with a set of [News] if successful, or [Result.failure] with an exception otherwise.
+     * @param rssFeedUrl The URL of the RSS/Atom feed to fetch news from.
+     * @return [Result.success] with a set of [RemoteNews] if successful, or [Result.failure] with an exception.
      */
     fun getNewsFromFeedUrl(rssFeedUrl: String): Result<Set<RemoteNews>> {
         val newsSet = mutableSetOf<RemoteNews>()
-        val rssUrl = URL(rssFeedUrl)
         try {
-            val document: Document =
-                Jsoup.parse(rssUrl.openStream(), "UTF-8", "", Parser.xmlParser())
-            val itemElement: Elements = document.select("item")
+            // Some RSS feeds require a User-Agent to avoid 403 Forbidden errors
+            val connection = URL(rssFeedUrl).openConnection()
+            connection.setRequestProperty(
+                "User-Agent",
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+            )
 
-            if (itemElement.isNotEmpty()) {
-                for (item in itemElement) {
-                    newsSet.add(getNews(item))
+            val document: Document = Jsoup.parse(
+                connection.getInputStream(),
+                "UTF-8",
+                "",
+                Parser.xmlParser()
+            )
+
+            // Support both RSS (<item>) and Atom (<entry>) formats
+            val items = document.select("item, entry")
+
+            if (items.isNotEmpty()) {
+                for (item in items) {
+                    newsSet.add(parseItem(item))
                 }
                 return Result.success(newsSet)
             } else {
-                return Result.failure(Exception("No news items found"))
+                return Result.failure(Exception("No news items found in the feed: $rssFeedUrl"))
             }
         } catch (exception: Exception) {
-            Log.e(
-                "NewsDataSource::class",
-                "Failed to fetch news due to $exception exception"
-            )
-            return Result.failure(Exception(exception))
+            Log.e("NewsDataSource", "Failed to fetch news from $rssFeedUrl due to $exception")
+            return Result.failure(exception)
         }
     }
 
     /**
-     * Parses an RSS feed item [Element] and converts it to a [News] object.
-     *
-     * @param element The Jsoup [Element] representing a single RSS feed item.
-     * @return A [News] object containing the parsed data.
+     * Parses an individual feed item using a prioritized fallback strategy for different XML tags.
      */
-    private fun getNews(element: Element): RemoteNews {
+    private fun parseItem(element: Element): RemoteNews {
+        val title = element.selectFirstText("title")
+        
+        // Link handling: RSS uses <link>, Atom uses <link href="...">
+        val link = element.selectFirstAttr("link", "href").ifBlank { 
+            element.selectFirstText("link") 
+        }
+
+        // Description/Content handling: Prioritize full content if available
+        val rawDescription = element.selectFirstText("content\\:encoded", "content", "description", "summary")
+        
+        // Date handling: Support standard RSS pubDate and various Atom date tags
+        val date = element.selectFirstText("pubDate", "dc\\:date", "published", "updated", "created")
+
+        // Image parsing: Check standard media tags first, then enclosures, then thumbnail tags
+        var imageLink = element.selectFirstAttr("media\\:content", "url")
+            .ifBlank { element.selectFirstAttr("enclosure", "url") }
+            .ifBlank { element.selectFirstAttr("media\\:thumbnail", "url") }
+            .ifBlank { element.selectFirstAttr("image", "href") }
+
+        // Ultimate fallback: If no image tag exists, try to scrape an <img> from the HTML content
+        if (imageLink.isBlank()) {
+            imageLink = extractImageFromHtml(rawDescription)
+        }
+
         return RemoteNews(
-            datePosted = element.allElements.select("pubDate").text(),
-            newsTitle = element.allElements.select("title").text(),
-            newsDescription = element.allElements.select("description").text(),
-            newsLink = element.allElements.select("link").text(),
-            newsImageLink = element.allElements.select("media\\:content").attr("url"),
+            datePosted = date,
+            newsTitle = title,
+            newsDescription = Jsoup.parse(rawDescription).text(), // Strip HTML tags for a clean preview
+            newsLink = link,
+            newsImageLink = imageLink
         )
+    }
+
+    /**
+     * Helper to try multiple selectors and return the first non-blank text value.
+     */
+    private fun Element.selectFirstText(vararg selectors: String): String {
+        for (selector in selectors) {
+            val text = this.select(selector).first()?.text()
+            if (!text.isNullOrBlank()) return text
+        }
+        return ""
+    }
+
+    /**
+     * Helper to try multiple selectors and return the first non-blank attribute value.
+     */
+    private fun Element.selectFirstAttr(selector: String, attribute: String): String {
+        return this.select(selector).first()?.attr(attribute) ?: ""
+    }
+
+    /**
+     * Attempts to find the first image URL within a string of HTML.
+     */
+    private fun extractImageFromHtml(html: String): String {
+        if (html.isBlank()) return ""
+        return try {
+            val doc = Jsoup.parse(html)
+            val img = doc.select("img").first()
+            // Try absolute URL first if base URI was provided, otherwise raw src
+            img?.absUrl("src")?.ifBlank { img.attr("src") } ?: ""
+        } catch (e: Exception) {
+            ""
+        }
     }
 }
