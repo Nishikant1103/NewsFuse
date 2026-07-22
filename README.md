@@ -7,12 +7,12 @@ The News Fuse app has following feature:
 1. The news list screen:
 - Displays a list of news articles with title, source name alias and post date from the selected rss feed source.
 
-<img src="app/src/main/res/screenshots/list_view.png" width="300"/>
+<img src="screenshots/list_view.png" width="300"/>
 
 2. The news details screen:
 - When clicked on a news item the user navigates to the news details screen which displays the news title, description, image(if available), post date and an link to the source article.
 
-<img src="app/src/main/res/screenshots/detail_view.png" width="300"/>
+<img src="screenshots/detail_view.png" width="300"/>
 
 3. News feeds management screen:
 - The user can add, delete and select news feed sources. 
@@ -21,9 +21,9 @@ The News Fuse app has following feature:
 - There is no possibility to edit a news feed source at this point.
 - In case user tries to add an invalid rss feed url, an error message is shown to the user.
 
-<img src="app/src/main/res/screenshots/news_feeds_list_view.png" width="300"/> 
+<img src="screenshots/news_feeds_list_view.png" width="300"/> 
 
-<img src="app/src/main/res/screenshots/add_feed_view.png" width="300"/>
+<img src="screenshots/add_feed_view.png" width="300"/>
 
 Additional features include:
 - Offline support using Room database
