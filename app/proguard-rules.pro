@@ -13,6 +13,6 @@
 -keepattributes SourceFile, LineNumberTable
 
 # Keep data classes and entities for serialization/deserialization
--keep class com.example.newsfuse.datasource.data.** { *; }
--keep class com.example.newsfuse.datasource.local.db.entity.** { *; }
--keep class com.example.newsfuse.datasource.local.db.dao.** { *; }
+-keep class com.newsfuse.app.datasource.data.** { *; }
+-keep class com.newsfuse.app.datasource.local.db.entity.** { *; }
+-keep class com.newsfuse.app.datasource.local.db.dao.** { *; }
