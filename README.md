@@ -92,5 +92,8 @@ Pull requests are welcome. For major changes, please open an issue first to disc
 This project is licensed under the MIT License.
 
 ## Contact
-For support or inquiries, contact the maintainer at nishikant.choudhary@outlook.com .
+For support or inquiries, contact the maintainer:
+- **Developer Name:** Nishikant Choudhary
+- **Email:** nishikant.prashant@gmail.com
+- **Website:** [NewsFuse GitHub](https://github.com/Nishikant1103/NewsFuse)
 

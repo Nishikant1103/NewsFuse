@@ -26,7 +26,7 @@
     <!-- About & Contact Section -->
     <string name="about_title">Über &amp; Kontakt</string>
     <string name="developer_name">Entwickler: Nishikant Choudhary</string>
-    <string name="contact_email">E-Mail: nishikant.choudhary@outlook.com</string>
+    <string name="contact_email">E-Mail: nishikant.prashant@gmail.com</string>
     <string name="website_url">Webseite: https://github.com/Nishikant1103/NewsFuse</string>
     <string name="news_aggregator_note">NewsFuse ist ein Nachrichten-Aggregator. Bei Support- oder rechtlichen Anfragen wenden Sie sich bitte an den Entwickler über die oben aufgeführte E-Mail-Adresse.</string>
 </resources>
