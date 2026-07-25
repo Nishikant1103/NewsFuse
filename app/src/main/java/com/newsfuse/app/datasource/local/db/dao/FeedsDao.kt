@@ -12,7 +12,7 @@ interface FeedsDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertFeedEntities(newsFeedEntity: NewsFeedEntity)
 
-    @Query("Select * from NewsFeedEntity")
+    @Query("Select * from NewsFeedEntity ORDER BY selected DESC, feedName ASC")
     fun getAllFeedEntities(): Flow<List<NewsFeedEntity>>
 
     @Query("Select * from NewsFeedEntity WHERE selected = true")

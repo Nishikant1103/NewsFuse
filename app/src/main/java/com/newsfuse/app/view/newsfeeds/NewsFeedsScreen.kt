@@ -51,6 +51,7 @@ import com.newsfuse.app.view.components.SwipeToDismiss
 @Composable
 fun NewsFeedsScreen(
     paddingValues: PaddingValues,
+    onFeedSelected: () -> Unit,
     floatingActionClicked: () -> Unit
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -69,7 +70,10 @@ fun NewsFeedsScreen(
             showDeleteFeedDialog = false
         },
         onDismissDeleteDialog = { showDeleteFeedDialog = false },
-        onFeedSelect = { feedId -> viewModel.updateFeedSelection(feedId) },
+        onFeedSelect = { feedId ->
+            viewModel.updateFeedSelection(feedId)
+            onFeedSelected()
+        },
         onFeedDeleteSwipe = { feedId ->
             showDeleteFeedDialog = true
             actionableFeedId = feedId

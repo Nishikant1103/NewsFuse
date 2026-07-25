@@ -19,4 +19,11 @@
 
     <string name="internet_connection_restored">Internet connection restored</string>
     <string name="no_internet_connection">No Internet Connection</string>
+
+    <!-- About & Contact Section -->
+    <string name="about_title">About &amp; Contact</string>
+    <string name="developer_name">Developer: Nishikant Choudhary</string>
+    <string name="contact_email">Email: nishikant.prashant@gmail.com</string>
+    <string name="website_url">Website: https://github.com/Nishikant1103/NewsFuse</string>
+    <string name="news_aggregator_note">NewsFuse is a news aggregator. For support or legal inquiries, please contact the developer via the email listed above.</string>
 </resources>

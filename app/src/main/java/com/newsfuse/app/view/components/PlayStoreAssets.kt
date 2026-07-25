@@ -49,7 +49,7 @@ fun FeatureGraphic() {
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_rss_feeds_logo),
+                    painter = painterResource(id = R.drawable.ic_rss_feeds_logo_circular),
                     contentDescription = null,
                     modifier = Modifier.size(90.dp),
                     tint = Color.White

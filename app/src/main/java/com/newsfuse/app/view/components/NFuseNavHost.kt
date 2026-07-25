@@ -9,6 +9,7 @@ import com.newsfuse.app.view.addfeed.AddFeedScreen
 import com.newsfuse.app.view.newsdetail.NewsDetailScreen
 import com.newsfuse.app.view.newsfeeds.NewsFeedsScreen
 import com.newsfuse.app.view.newslist.NewsListScreen
+import com.newsfuse.app.view.about.AboutScreen
 import kotlinx.serialization.Serializable
 
 @Composable
@@ -41,6 +42,9 @@ fun NFuseNavHost(navController: NavHostController, innerPadding: PaddingValues,
         composable<Routes.NewsFeeds> {
             NewsFeedsScreen(
                 paddingValues = innerPadding,
+                onFeedSelected = {
+                    navController.popBackStack(Routes.NewsList, inclusive = false)
+                },
                 floatingActionClicked = floatingActionClicked
             )
         }
@@ -49,6 +53,10 @@ fun NFuseNavHost(navController: NavHostController, innerPadding: PaddingValues,
             AddFeedScreen(paddingValues = innerPadding, feedAdded = {
                 navController.navigateUp()
             })
+        }
+
+        composable<Routes.About> {
+            AboutScreen(paddingValues = innerPadding)
         }
     }
 }
@@ -65,4 +73,7 @@ sealed class Routes {
 
     @Serializable
     object AddFeed : Routes()
+
+    @Serializable
+    object About : Routes()
 }

@@ -34,10 +34,10 @@ abstract class NewsDatabase : RoomDatabase() {
                         override fun onCreate(db: SupportSQLiteDatabase) {
                             super.onCreate(db)
                             db.execSQL(
-                                "INSERT INTO NewsFeedEntity (feedName, feedUrl, selected) VALUES ('Süddeutsche', 'https://rss.sueddeutsche.de/alles', 1)"
+                                "INSERT INTO NewsFeedEntity (feedName, feedUrl, selected) VALUES ('The New York Times', 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml', 1)"
                             )
                             db.execSQL(
-                                "INSERT INTO NewsFeedEntity (feedName, feedUrl, selected) VALUES ('The New York Times', 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml', 0)"
+                                "INSERT INTO NewsFeedEntity (feedName, feedUrl, selected) VALUES ('Süddeutsche', 'https://rss.sueddeutsche.de/alles', 0)"
                             )
                             db.execSQL(
                                 "INSERT INTO NewsFeedEntity (feedName, feedUrl, selected) VALUES ('The Hindu', 'https://www.thehindu.com/feeder/default.rss', 0)"

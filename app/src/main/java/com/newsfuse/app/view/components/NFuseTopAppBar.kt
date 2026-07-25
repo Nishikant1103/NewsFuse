@@ -3,6 +3,8 @@ package com.newsfuse.app.view.components
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -27,6 +29,7 @@ fun NFuseTopAppBar(
     scrollBehavior: TopAppBarScrollBehavior,
     showBackButton: Boolean,
     newsFeedClicked: () -> Unit,
+    onAboutClicked: () -> Unit,
     navigateUp: () -> Unit,
 ) {
     TopAppBar(
@@ -51,6 +54,19 @@ fun NFuseTopAppBar(
         scrollBehavior = scrollBehavior,
         actions = {
             IconButton(
+                onClick = onAboutClicked,
+                modifier = Modifier.size(LocalAppDimensions.dimen64)
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(
+                        imageVector = Icons.Outlined.Info,
+                        contentDescription = "About",
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                    Text("Info", style = MaterialTheme.typography.labelSmall)
+                }
+            }
+            IconButton(
                 onClick = {
                     newsFeedClicked()
                 },
@@ -58,7 +74,7 @@ fun NFuseTopAppBar(
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(
-                        painter = painterResource(id = R.drawable.ic_rss_feeds_logo),
+                        painter = painterResource(id = R.drawable.ic_rss_feeds_logo_circular),
                         contentDescription = "Feeds",
                         tint = MaterialTheme.colorScheme.onPrimaryContainer
                     )

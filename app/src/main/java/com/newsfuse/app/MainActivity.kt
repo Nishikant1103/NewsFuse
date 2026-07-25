@@ -92,6 +92,11 @@ class MainActivity : ComponentActivity() {
                                         launchSingleTop = true
                                     }
                                 },
+                                onAboutClicked = {
+                                    navController.navigate(Routes.About) {
+                                        launchSingleTop = true
+                                    }
+                                },
                                 navigateUp = {
                                     navController.navigateUp()
                                 })
