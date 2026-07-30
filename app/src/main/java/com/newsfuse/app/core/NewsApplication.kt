@@ -7,6 +7,7 @@ import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.newsfuse.app.datasource.local.db.NewsDatabase
+import com.newsfuse.app.datasource.local.db.NewsDatabaseProvider
 import com.newsfuse.app.workers.NewsProviderWorker
 import java.util.concurrent.TimeUnit
 
@@ -23,7 +24,7 @@ class NewsApplication : Application() {
     }
 
     // NewsDatabase singleton instance
-    val database by lazy { NewsDatabase.getDatabase(this) }
+    val database by lazy { NewsDatabaseProvider.getDatabase(this) }
 
     override fun onCreate() {
         super.onCreate()

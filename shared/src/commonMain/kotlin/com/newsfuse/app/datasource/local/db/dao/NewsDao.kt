@@ -10,8 +10,8 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface NewsDao {
-    @Query("Select * from NewsEntity")
-    fun getAllNewsEntities(): Flow<List<NewsEntity>?>
+    @Query("SELECT * FROM NewsEntity")
+    fun getAllNewsEntities(): Flow<List<NewsEntity>>
 
     @Query("DELETE FROM NewsEntity")
     suspend fun deleteAllNewsEntities()
@@ -19,7 +19,7 @@ interface NewsDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertNewsEntities(newsList: List<NewsEntity>)
 
-    @Query("Select * from NewsEntity WHERE id = :newsId")
+    @Query("SELECT * FROM NewsEntity WHERE id = :newsId")
     fun getNewsEntityById(newsId: Int): Flow<NewsEntity?>
 
     @Transaction

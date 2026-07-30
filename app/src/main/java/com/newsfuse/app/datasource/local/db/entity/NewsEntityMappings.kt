@@ -1,21 +1,7 @@
 package com.newsfuse.app.datasource.local.db.entity
 
-import androidx.room.Entity
-import androidx.room.PrimaryKey
 import com.newsfuse.app.core.utility.TimeFormatter
 import com.newsfuse.app.datasource.data.News
-
-@Entity
-data class NewsEntity(
-    @PrimaryKey(autoGenerate = true)
-    val id: Int = 0,
-    val datePosted: String = "",
-    val newsTitle: String = "",
-    val newsDescription: String = "",
-    val newsLink: String = "",
-    val newsImage: String = "",
-)
-
 
 fun NewsEntity.toNews(): News =
     News(
@@ -23,13 +9,13 @@ fun NewsEntity.toNews(): News =
         datePosted = TimeFormatter.getFormattedTime(
             inputFormat = listOf(
                 "EEE, dd MMM yyyy HH:mm:ss z",
-                "EEE, dd MMM yyyy HH:mm:ss Z"
+                "EEE, dd MMM yyyy HH:mm:ss Z",
             ),
             outputFormat = "dd.MM.yyyy HH:mm",
-            datePosted
+            datePosted,
         ) ?: datePosted,
         newsTitle = newsTitle,
         newsDescription = newsDescription,
         newsLink = newsLink,
-        newsImageLink = newsImage
+        newsImageLink = newsImage,
     )

@@ -2,6 +2,7 @@ package com.newsfuse.app.core
 
 import android.content.Context
 import com.newsfuse.app.datasource.local.db.NewsDatabase
+import com.newsfuse.app.datasource.local.db.NewsDatabaseProvider
 import com.newsfuse.app.datasource.local.db.dao.FeedsDao
 import com.newsfuse.app.datasource.local.db.dao.NewsDao
 import com.newsfuse.app.datasource.remote.NewsDataSource
@@ -27,7 +28,7 @@ class Injector {
     companion object {
 
         private fun getNewsDatabase(context: Context): NewsDatabase {
-            return NewsDatabase.getDatabase(context)
+            return NewsDatabaseProvider.getDatabase(context)
         }
 
         private fun getNewsDao(context: Context): NewsDao {

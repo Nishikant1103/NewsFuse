@@ -16,9 +16,9 @@ class NewsRepository(
 ) {
     val getLatestNews: Flow<Set<News>> = newsDao.getAllNewsEntities()
         .map { newsEntityList ->
-            newsEntityList?.map { newsEntity ->
+            newsEntityList.map { newsEntity ->
                 newsEntity.toNews()
-            }?.toSet() ?: emptySet()
+            }.toSet()
         }
 
     fun getNewsById(newsId: Int): Flow<NewsEntity?> = newsDao.getNewsEntityById(newsId)
