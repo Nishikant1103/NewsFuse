@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "NewsFuse"
 include(":app")
+include(":shared")

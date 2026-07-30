@@ -11,7 +11,7 @@ import com.newsfuse.app.datasource.data.NewsFeed
 import com.newsfuse.app.datasource.local.db.dao.FeedsDao
 import com.newsfuse.app.datasource.local.db.dao.NewsDao
 import com.newsfuse.app.datasource.local.db.entity.NewsFeedEntity
-import com.newsfuse.app.datasource.remote.NewsDataSource
+import com.newsfuse.app.datasource.remote.FeedDataSource
 import com.newsfuse.app.workers.NewsProviderWorker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -31,7 +31,7 @@ import kotlinx.coroutines.withContext
  * @property context Application context, used for WorkManager operations.
  */
 class NewsFeedsRepository(
-    private val newsDataSource: NewsDataSource,
+    private val newsDataSource: FeedDataSource,
     private val feedsDao: FeedsDao,
     private val newsDao: NewsDao,
     private val context: Context

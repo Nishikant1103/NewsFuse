@@ -14,7 +14,7 @@ import java.net.URL
  * This class uses robust fallback logic to handle the structural differences across various
  * news providers and feed standards.
  */
-class NewsDataSource {
+class NewsDataSource : FeedDataSource {
 
     /**
      * Fetches news articles from the given feed URL.
@@ -22,7 +22,7 @@ class NewsDataSource {
      * @param rssFeedUrl The URL of the RSS/Atom feed to fetch news from.
      * @return [Result.success] with a set of [RemoteNews] if successful, or [Result.failure] with an exception.
      */
-    fun getNewsFromFeedUrl(rssFeedUrl: String): Result<Set<RemoteNews>> {
+    override suspend fun getNewsFromFeedUrl(rssFeedUrl: String): Result<Set<RemoteNews>> {
         val newsSet = mutableSetOf<RemoteNews>()
         try {
             // Some RSS feeds require a User-Agent to avoid 403 Forbidden errors

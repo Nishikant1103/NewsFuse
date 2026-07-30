@@ -8,7 +8,11 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
-/build
+# Gradle output for the root project and every module.
+**/build/
+
+# Kotlin compiler diagnostics and local project caches.
+/.kotlin/
 /captures
 .externalNativeBuild
 .cxx
