@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">The News Fuse</string>
+    <string name="back_action">Zurück</string>
+    <string name="no_selected_feed_empty_state">Wählen Sie einen News-Feed aus, um zu beginnen. Öffnen Sie Feeds, um einen auszuwählen.</string>
+    <string name="go_to_article">Zum Artikel gehen</string>
+
+    <string name="add_feed_help">Geben Sie einen Namen und eine gültige RSS- oder Atom-Feed-URL ein.</string>
+    <string name="add_feed_name_label">Name</string>
+    <string name="add_feed_url_label">RSS-Feed-URL</string>
+    <string name="add_feed_invalid_url">Bitte geben Sie eine gültige HTTP- oder HTTPS-URL ein</string>
+    <string name="add_feed_button">Feed hinzufügen</string>
+    <string name="feed_added">News-Feed erfolgreich hinzugefügt</string>
+    <string name="invalid_feed">Ungültige Feed-URL</string>
+
+    <string name="feeds_empty_state">Ihre hinzugefügten News-Feeds werden hier angezeigt. Tippen Sie auf +, um einen hinzuzufügen.</string>
+    <string name="delete_feed_confirmation">Sind Sie sicher, dass Sie diesen News-Feed löschen möchten?</string>
+    <string name="confirm_action">Bestätigen</string>
+    <string name="cancel_action">Abbrechen</string>
+
+    <string name="about_title">Über &amp; Kontakt</string>
+    <string name="developer_name">Entwickler: Nishikant Choudhary</string>
+    <string name="contact_email">E-Mail: nishikant.prashant@gmail.com</string>
+    <string name="website_url">Webseite: https://github.com/Nishikant1103/NewsFuse</string>
+    <string name="aggregator_note">NewsFuse ist ein Nachrichten-Aggregator. Wenden Sie sich bei Support- oder rechtlichen Anfragen an den Entwickler.</string>
+
+    <string name="add_feed_icon_description">Feed hinzufügen</string>
+    <string name="select_feed_icon_description">Feed auswählen</string>
+    <string name="delete_feed_icon_description">Feed löschen</string>
+    <string name="open_article_icon_description">Artikel im Browser öffnen</string>
+    <string name="feeds_icon_description">Feeds verwalten</string>
+    <string name="about_icon_description">Über NewsFuse</string>
+</resources>

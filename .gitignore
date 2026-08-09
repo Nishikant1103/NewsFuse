@@ -8,6 +8,7 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 /.idea/xcode.xml
+/.idea/runConfigurations/
 **/xcuserdata/
 .DS_Store
 # Gradle output for the root project and every module.

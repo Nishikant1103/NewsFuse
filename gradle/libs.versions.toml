@@ -14,16 +14,11 @@ activityCompose = "1.11.0"
 composeBom = "2024.09.00"
 rssParser = "6.1.0"
 ksoup = "0.2.4"
-lottieCompose = "6.7.0"
-mockitoCore = "5.11.0"
-robolectric = "4.11.1"
 runtimeLivedata = "1.9.5"
 uiTextGoogleFonts = "1.9.5"
 workRuntimeKtx = "2.11.0"
 room = "2.8.4"
-androidxNavigationCompose = "2.9.6"
-coil = "2.6.0"
-coreKtxVersion = "1.7.0"
+coil3 = "3.3.0"
 kxml2 = "2.3.0"
 
 
@@ -48,17 +43,12 @@ rss-parser = { module = "com.prof18.rssparser:rssparser", version.ref = "rssPars
 ksoup = { module = "com.fleeksoft.ksoup:ksoup", version.ref = "ksoup" }
 androidx-compose-runtime-livedata = { group = "androidx.compose.runtime", name = "runtime-livedata", version.ref = "runtimeLivedata" }
 androidx-compose-ui-text-google-fonts = { group = "androidx.compose.ui", name = "ui-text-google-fonts", version.ref = "uiTextGoogleFonts" }
-lottie-compose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottieCompose" }
 androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "workRuntimeKtx" }
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
-androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "androidxNavigationCompose" }
-coil = { group = "io.coil-kt", name = "coil", version.ref = "coil" }
-coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
-core-ktx = { group = "androidx.test", name = "core-ktx", version.ref = "coreKtxVersion" }
-mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockitoCore" }
-robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+coil3-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil3" }
+coil3-network-ktor3 = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil3" }
 kxml2 = { module = "net.sf.kxml:kxml2", version.ref = "kxml2" }
 
 [plugins]
@@ -68,6 +58,5 @@ android-library = { id = "com.android.library", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 androidx-room = { id = "androidx.room", version.ref = "room" }

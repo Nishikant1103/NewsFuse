@@ -1,19 +1,58 @@
 package com.newsfuse.shared.ui
 
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.ComposeUIViewController
-import com.newsfuse.shared.ui.about.AboutScreenContent
+import com.newsfuse.app.datasource.local.db.NewsDatabaseProvider
+import com.newsfuse.shared.app.NewsFuseApp
+import com.newsfuse.shared.app.NewsFuseAppComponent
+import com.newsfuse.shared.app.NewsFuseAppState
 import com.newsfuse.shared.ui.theme.NewsFuseThemeContent
+import platform.Foundation.NSURL
+import platform.UIKit.UIApplication
 
 fun MainViewController() = ComposeUIViewController {
-    NewsFuseThemeContent {
-        AboutScreenContent(
-            paddingValues = PaddingValues(),
-            title = "About NewsFuse",
-            developerName = "Nishikant Choudhary",
-            contactEmail = "Contact: newsfuse.app@gmail.com",
-            websiteUrl = "https://github.com/nishikantchoudhary/NewsFuse",
-            aggregatorNote = "NewsFuse aggregates content from RSS and Atom feeds.",
+    NewsFuseThemeContent { IosNewsFuseApp() }
+}
+
+@Composable
+private fun IosNewsFuseApp() {
+    val componentResult by produceState<Result<NewsFuseAppComponent>?>(null) {
+        value = runCatching {
+            NewsFuseAppComponent(NewsDatabaseProvider.getDatabase())
+        }
+    }
+
+    when (val result = componentResult) {
+        null -> Centered { CircularProgressIndicator() }
+        else -> result.fold(
+            onSuccess = { component ->
+                val state = remember(component) { NewsFuseAppState(component) }
+                DisposableEffect(state) { onDispose(state::close) }
+                NewsFuseApp(
+                    state = state,
+                    onOpenUrl = { value ->
+                        NSURL.URLWithString(value)?.let {
+                            UIApplication.sharedApplication.openURL(it)
+                        }
+                    },
+                )
+            },
+            onFailure = { Centered { Text("Unable to open the NewsFuse database") } },
         )
     }
+}
+
+@Composable
+private fun Centered(content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { content() }
 }

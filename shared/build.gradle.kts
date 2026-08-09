@@ -33,11 +33,14 @@ kotlin {
             implementation(compose.foundation)
             implementation(compose.material3)
             implementation(compose.ui)
+            implementation(compose.components.resources)
             api(libs.androidx.room.runtime)
             implementation(libs.androidx.sqlite.bundled)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.rss.parser)
             implementation(libs.ksoup)
+            implementation(libs.coil3.compose)
+            implementation(libs.coil3.network.ktor3)
         }
 
         commonTest.dependencies {
@@ -49,6 +52,10 @@ kotlin {
             implementation(libs.kxml2)
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "com.newsfuse.shared.generated.resources"
 }
 
 dependencies {

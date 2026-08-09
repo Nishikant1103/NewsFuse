@@ -5,7 +5,6 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     // Kotlin serialization plugin for type safe routes and navigation arguments
-    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -60,8 +59,6 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.runtime.livedata)
     implementation(libs.androidx.compose.ui.text.google.fonts)
-    implementation(libs.androidx.work.runtime.ktx)
-    implementation(libs.core.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -70,20 +67,5 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
-    // Lottie
-    implementation(libs.lottie.compose)
-
-    // Work Manager
     implementation(libs.androidx.work.runtime.ktx)
-
-    // Compose Navigation
-    implementation(libs.androidx.navigation.compose)
-
-    // image loading library - Coil
-    implementation(libs.coil)
-    implementation(libs.coil.compose)
-
-    testImplementation(libs.junit)
-    testImplementation(libs.robolectric)
-    testImplementation(libs.mockito.core)
 }
