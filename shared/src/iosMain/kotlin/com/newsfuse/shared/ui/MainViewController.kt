@@ -17,7 +17,7 @@ import com.newsfuse.shared.app.NewsFuseApp
 import com.newsfuse.shared.app.NewsFuseAppComponent
 import com.newsfuse.shared.app.NewsFuseAppState
 import com.newsfuse.shared.ui.theme.NewsFuseThemeContent
-import platform.Foundation.NSURL
+import platform.Foundation.NSURLComponents
 import platform.UIKit.UIApplication
 
 fun MainViewController() = ComposeUIViewController {
@@ -41,8 +41,12 @@ private fun IosNewsFuseApp() {
                 NewsFuseApp(
                     state = state,
                     onOpenUrl = { value ->
-                        NSURL.URLWithString(value)?.let {
-                            UIApplication.sharedApplication.openURL(it)
+                        NSURLComponents(string = value).URL?.let { url ->
+                            UIApplication.sharedApplication.openURL(
+                                url = url,
+                                options = emptyMap<Any?, Any>(),
+                                completionHandler = null,
+                            )
                         }
                     },
                 )
