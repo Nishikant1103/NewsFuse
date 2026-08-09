@@ -21,13 +21,13 @@ import androidx.compose.ui.text.style.TextAlign
 import com.newsfuse.app.core.ui.theme.LocalAppDimensions
 import com.newsfuse.app.datasource.data.News
 import com.newsfuse.shared.url.normalizeExternalUrl
+import coil3.compose.AsyncImage
 
 @Composable
 fun NewsDetailContent(
     newsDetail: News?,
     paddingValues: PaddingValues,
     goToArticleText: String,
-    imageContent: @Composable (imageUrl: String) -> Unit,
     openArticleIcon: @Composable (onClick: () -> Unit) -> Unit,
     onOpenInBrowser: (String) -> Unit,
 ) {
@@ -71,7 +71,19 @@ fun NewsDetailContent(
 
                 newsDetail?.newsImageLink
                     ?.takeIf(String::isNotEmpty)
-                    ?.let { imageContent(it) }
+                    ?.let { imageUrl ->
+                        AsyncImage(
+                            model = imageUrl,
+                            contentDescription = null,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(
+                                    vertical = LocalAppDimensions.dimen16,
+                                    horizontal = LocalAppDimensions.dimen4,
+                                ),
+                            alignment = Alignment.Center,
+                        )
+                    }
 
                 Spacer(modifier = Modifier.weight(1f))
 

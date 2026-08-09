@@ -1,8 +1,6 @@
 package com.newsfuse.shared.app
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -59,9 +57,6 @@ import com.newsfuse.shared.generated.resources.no_selected_feed_empty_state
 import com.newsfuse.shared.generated.resources.open_article_icon_description
 import com.newsfuse.shared.generated.resources.select_feed_icon_description
 import com.newsfuse.shared.generated.resources.website_url
-import coil3.compose.AsyncImage
-import com.newsfuse.app.core.ui.theme.LocalAppDimensions
-import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.painterResource
 
@@ -121,18 +116,6 @@ class NewsFuseNavigator {
 fun NewsFuseApp(
     state: NewsFuseAppState,
     onOpenUrl: (String) -> Unit,
-    articleImage: @Composable (String) -> Unit = { url ->
-        AsyncImage(
-            model = url,
-            contentDescription = null,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(
-                    vertical = LocalAppDimensions.dimen16,
-                    horizontal = LocalAppDimensions.dimen4,
-                ),
-        )
-    },
     navigator: NewsFuseNavigator = remember { NewsFuseNavigator() },
     externalMessage: String? = null,
 ) {
@@ -209,7 +192,6 @@ fun NewsFuseApp(
                 newsDetail = news.firstOrNull { it.id == current.id },
                 paddingValues = padding,
                 goToArticleText = strings.goToArticle,
-                imageContent = articleImage,
                 openArticleIcon = { onClick ->
                     IconButton(onClick = onClick) {
                         Icon(
