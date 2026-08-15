@@ -12,6 +12,9 @@
     <string name="add_feed_button">Feed hinzufügen</string>
     <string name="feed_added">News-Feed erfolgreich hinzugefügt</string>
     <string name="invalid_feed">Ungültige Feed-URL</string>
+    <string name="refresh_failed">Der ausgewählte News-Feed konnte nicht aktualisiert werden</string>
+    <string name="internet_connection_restored">Internetverbindung wiederhergestellt</string>
+    <string name="no_internet_connection">Keine Internetverbindung</string>
 
     <string name="feeds_empty_state">Ihre hinzugefügten News-Feeds werden hier angezeigt. Tippen Sie auf +, um einen hinzuzufügen.</string>
     <string name="delete_feed_confirmation">Sind Sie sicher, dass Sie diesen News-Feed löschen möchten?</string>

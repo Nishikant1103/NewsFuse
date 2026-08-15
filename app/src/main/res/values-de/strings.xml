@@ -20,8 +20,6 @@
     <string name="delete_feed_positive_button_text">Bestätigen</string>
     <string name="delete_feed_negative_button_text">Abbrechen</string>
 
-    <string name="internet_connection_restored">Internetverbindung wiederhergestellt</string>
-    <string name="no_internet_connection">Keine Internetverbindung</string>
 
     <!-- About & Contact Section -->
     <string name="about_title">Über &amp; Kontakt</string>

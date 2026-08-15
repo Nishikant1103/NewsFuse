@@ -14,7 +14,7 @@ android {
     defaultConfig {
         applicationId = "com.newsfuse.app"
         minSdk = 33
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 3
         versionName = "2.1"
 
@@ -58,7 +58,6 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.runtime.livedata)
-    implementation(libs.androidx.compose.ui.text.google.fonts)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

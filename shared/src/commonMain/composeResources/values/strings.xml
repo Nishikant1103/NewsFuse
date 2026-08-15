@@ -11,6 +11,9 @@
     <string name="add_feed_button">Add feed</string>
     <string name="feed_added">News feed added successfully</string>
     <string name="invalid_feed">Invalid feed URL</string>
+    <string name="refresh_failed">Unable to refresh the selected news feed</string>
+    <string name="internet_connection_restored">Internet connection restored</string>
+    <string name="no_internet_connection">No internet connection</string>
 
     <string name="feeds_empty_state">Your added news feeds will appear here. Tap + to add one.</string>
     <string name="delete_feed_confirmation">Are you sure you want to delete this news feed?</string>

@@ -20,3 +20,5 @@
 .externalNativeBuild
 .cxx
 local.properties
+/shared/src/iosMain/kotlin/com/newsfuse/shared/background/IosBackgroundRefresher.kt
+/shared/src/iosMain/kotlin/com/newsfuse/shared/network/IosNetworkMonitor.kt

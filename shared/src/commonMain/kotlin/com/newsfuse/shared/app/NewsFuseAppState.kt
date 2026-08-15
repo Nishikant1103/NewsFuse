@@ -47,6 +47,12 @@ sealed interface AddFeedStatus {
     data object Invalid : AddFeedStatus
 }
 
+sealed interface RefreshStatus {
+    data object Idle : RefreshStatus
+    data object Loading : RefreshStatus
+    data object Failed : RefreshStatus
+}
+
 class NewsFuseAppState(
     private val component: NewsFuseAppComponent,
     private val scope: CoroutineScope = MainScope(),
@@ -67,6 +73,9 @@ class NewsFuseAppState(
 
     private val _addFeedStatus = MutableStateFlow<AddFeedStatus>(AddFeedStatus.Idle)
     val addFeedStatus: StateFlow<AddFeedStatus> = _addFeedStatus
+
+    private val _refreshStatus = MutableStateFlow<RefreshStatus>(RefreshStatus.Idle)
+    val refreshStatus: StateFlow<RefreshStatus> = _refreshStatus
 
     fun selectFeed(id: Int) {
         scope.launch {
@@ -97,7 +106,21 @@ class NewsFuseAppState(
     }
 
     fun refresh() {
-        scope.launch { component.synchronizeNow() }
+        if (_refreshStatus.value is RefreshStatus.Loading) return
+        _refreshStatus.value = RefreshStatus.Loading
+        scope.launch {
+            _refreshStatus.value = if (component.synchronizeNow().isSuccess) {
+                RefreshStatus.Idle
+            } else {
+                RefreshStatus.Failed
+            }
+        }
+    }
+
+    fun consumeRefreshFailure() {
+        if (_refreshStatus.value is RefreshStatus.Failed) {
+            _refreshStatus.value = RefreshStatus.Idle
+        }
     }
 
     fun close() {

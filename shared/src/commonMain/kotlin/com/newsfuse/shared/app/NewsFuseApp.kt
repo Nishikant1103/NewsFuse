@@ -1,9 +1,12 @@
 package com.newsfuse.shared.app
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -15,7 +18,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import com.newsfuse.shared.ui.about.AboutScreenContent
 import com.newsfuse.shared.ui.addfeed.AddFeedContent
 import com.newsfuse.shared.ui.addfeed.AddFeedStrings
@@ -46,6 +52,7 @@ import com.newsfuse.shared.generated.resources.feeds_icon_description
 import com.newsfuse.shared.generated.resources.feeds_empty_state
 import com.newsfuse.shared.generated.resources.go_to_article
 import com.newsfuse.shared.generated.resources.invalid_feed
+import com.newsfuse.shared.generated.resources.internet_connection_restored
 import com.newsfuse.shared.generated.resources.ic_add
 import com.newsfuse.shared.generated.resources.ic_about
 import com.newsfuse.shared.generated.resources.ic_back
@@ -54,7 +61,9 @@ import com.newsfuse.shared.generated.resources.ic_feeds
 import com.newsfuse.shared.generated.resources.ic_open_article
 import com.newsfuse.shared.generated.resources.ic_select_feed
 import com.newsfuse.shared.generated.resources.no_selected_feed_empty_state
+import com.newsfuse.shared.generated.resources.no_internet_connection
 import com.newsfuse.shared.generated.resources.open_article_icon_description
+import com.newsfuse.shared.generated.resources.refresh_failed
 import com.newsfuse.shared.generated.resources.select_feed_icon_description
 import com.newsfuse.shared.generated.resources.website_url
 import org.jetbrains.compose.resources.stringResource
@@ -69,6 +78,9 @@ data class NewsFuseStrings(
     val feeds: NewsFeedsStrings,
     val feedAdded: String,
     val invalidFeed: String,
+    val refreshFailed: String,
+    val connectionRestored: String,
+    val noInternetConnection: String,
     val aboutTitle: String,
     val developerName: String,
     val contactEmail: String,
@@ -116,8 +128,8 @@ class NewsFuseNavigator {
 fun NewsFuseApp(
     state: NewsFuseAppState,
     onOpenUrl: (String) -> Unit,
+    isConnected: Boolean? = null,
     navigator: NewsFuseNavigator = remember { NewsFuseNavigator() },
-    externalMessage: String? = null,
 ) {
     val strings = newsFuseStrings()
     val route = navigator.current
@@ -125,11 +137,19 @@ fun NewsFuseApp(
     val feeds by state.feeds.collectAsState()
     val selectedFeed by state.selectedFeed.collectAsState()
     val addFeedStatus by state.addFeedStatus.collectAsState()
+    val refreshStatus by state.refreshStatus.collectAsState()
     val snackbar = remember { SnackbarHostState() }
+    var previousConnection by remember { mutableStateOf(true) }
 
     LaunchedEffect(Unit) { state.refresh() }
-    LaunchedEffect(externalMessage) {
-        externalMessage?.let { snackbar.showSnackbar(it) }
+    LaunchedEffect(isConnected) {
+        val connected = isConnected ?: return@LaunchedEffect
+        if (connected != previousConnection) {
+            snackbar.showSnackbar(
+                if (connected) strings.connectionRestored else strings.noInternetConnection,
+            )
+            previousConnection = connected
+        }
     }
     LaunchedEffect(addFeedStatus) {
         when (addFeedStatus) {
@@ -145,38 +165,49 @@ fun NewsFuseApp(
             else -> Unit
         }
     }
+    LaunchedEffect(refreshStatus) {
+        if (refreshStatus is RefreshStatus.Failed) {
+            snackbar.showSnackbar(strings.refreshFailed)
+            state.consumeRefreshFailure()
+        }
+    }
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(strings.appName) },
-                navigationIcon = {
-                    if (navigator.canGoBack) {
-                        IconButton(onClick = { navigator.back() }) {
-                            Icon(
-                                painter = painterResource(Res.drawable.ic_back),
-                                contentDescription = strings.backAction,
-                            )
+            Column {
+                TopAppBar(
+                    title = { Text(strings.appName) },
+                    navigationIcon = {
+                        if (navigator.canGoBack) {
+                            IconButton(onClick = { navigator.back() }) {
+                                Icon(
+                                    painter = painterResource(Res.drawable.ic_back),
+                                    contentDescription = strings.backAction,
+                                )
+                            }
                         }
-                    }
-                },
-                actions = {
-                    if (route is NewsFuseRoute.NewsList) {
-                        IconButton(onClick = { navigator.navigate(NewsFuseRoute.Feeds) }) {
-                            Icon(
-                                painter = painterResource(Res.drawable.ic_feeds),
-                                contentDescription = strings.feedsIconDescription,
-                            )
+                    },
+                    actions = {
+                        if (route is NewsFuseRoute.NewsList) {
+                            IconButton(onClick = { navigator.navigate(NewsFuseRoute.Feeds) }) {
+                                Icon(
+                                    painter = painterResource(Res.drawable.ic_feeds),
+                                    contentDescription = strings.feedsIconDescription,
+                                )
+                            }
+                            IconButton(onClick = { navigator.navigate(NewsFuseRoute.About) }) {
+                                Icon(
+                                    painter = painterResource(Res.drawable.ic_about),
+                                    contentDescription = strings.aboutIconDescription,
+                                )
+                            }
                         }
-                        IconButton(onClick = { navigator.navigate(NewsFuseRoute.About) }) {
-                            Icon(
-                                painter = painterResource(Res.drawable.ic_about),
-                                contentDescription = strings.aboutIconDescription,
-                            )
-                        }
-                    }
-                },
-            )
+                    },
+                )
+                if (refreshStatus is RefreshStatus.Loading) {
+                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                }
+            }
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
@@ -270,6 +301,9 @@ private fun newsFuseStrings() = NewsFuseStrings(
     ),
     feedAdded = stringResource(Res.string.feed_added),
     invalidFeed = stringResource(Res.string.invalid_feed),
+    refreshFailed = stringResource(Res.string.refresh_failed),
+    connectionRestored = stringResource(Res.string.internet_connection_restored),
+    noInternetConnection = stringResource(Res.string.no_internet_connection),
     aboutTitle = stringResource(Res.string.about_title),
     developerName = stringResource(Res.string.developer_name),
     contactEmail = stringResource(Res.string.contact_email),
