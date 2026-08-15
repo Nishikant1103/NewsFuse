@@ -113,7 +113,7 @@ class NewsFuseNavigator {
 
     fun back(): Boolean {
         if (!canGoBack) return false
-        routes.removeLast()
+        routes.removeAt(routes.lastIndex)
         return true
     }
 
