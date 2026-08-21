@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">The News Fuse</string>
+    <string name="app_name">NewsFuse</string>
     <string name="back_action">Zurück</string>
     <string name="no_selected_feed_empty_state">Wählen Sie einen News-Feed aus, um zu beginnen. Öffnen Sie Feeds, um einen auszuwählen.</string>
     <string name="go_to_article">Zum Artikel gehen</string>

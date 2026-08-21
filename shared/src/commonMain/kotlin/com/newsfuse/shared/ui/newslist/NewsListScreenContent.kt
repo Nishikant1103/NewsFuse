@@ -28,7 +28,7 @@ fun NewsListScreenContent(
     selectedFeedName: String?,
     emptyStateText: String,
     paddingValues: PaddingValues,
-    onNewsItemClicked: (newsId: Int) -> Unit,
+    onNewsItemClicked: (News) -> Unit,
 ) {
     if (newsList.isEmpty()) {
         Box(
@@ -66,7 +66,7 @@ fun NewsListScreenContent(
 private fun NewsListItem(
     news: News,
     selectedFeedName: String?,
-    onNewsItemClicked: (newsId: Int) -> Unit,
+    onNewsItemClicked: (News) -> Unit,
 ) {
     Card(
         modifier = Modifier
@@ -76,7 +76,7 @@ private fun NewsListItem(
                 horizontal = LocalAppDimensions.dimen16,
                 vertical = LocalAppDimensions.dimen8,
             )
-            .clickable { onNewsItemClicked(news.id) },
+            .clickable { onNewsItemClicked(news) },
         colors = cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant,
         ),

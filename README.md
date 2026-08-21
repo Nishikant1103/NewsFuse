@@ -1,9 +1,9 @@
 # NewsFuse
-This is the repository for the News Fuse app. It is a work in progress 🚧.
+This is the repository for the NewsFuse app. It is a work in progress 🚧.
 NewsFuse is an Android application that aggregates and displays news articles from various rss feed sources. It is built using Kotlin, Jetpack Compose, Room, WorkManager, and modern Android architecture components. The app features offline support, periodic background news syncing, and a clean, responsive UI.
 
 ## Features
-The News Fuse app has following feature:
+The NewsFuse app has following feature:
 1. The news list screen:
 - Displays a list of news articles with title, source name alias and post date from the selected rss feed source.
 
@@ -96,4 +96,3 @@ For support or inquiries, contact the maintainer:
 - **Developer Name:** Nishikant Choudhary
 - **Email:** nishikant.prashant@gmail.com
 - **Website:** [NewsFuse GitHub](https://github.com/Nishikant1103/NewsFuse)
-

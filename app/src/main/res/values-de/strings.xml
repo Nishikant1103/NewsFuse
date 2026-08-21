@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">The News Fuse</string>
+    <string name="app_name">NewsFuse</string>
     <string name="go_to_article">Zum Artikel gehen</string>
 
     <string name="add_feed_help_text">Um einen News-Feed hinzuzufügen, geben Sie bitte einen Namen und einen gültigen RSS-Feed-Link ein.</string>

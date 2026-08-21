@@ -22,6 +22,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.newsfuse.app.datasource.data.News
 import com.newsfuse.shared.ui.about.AboutScreenContent
 import com.newsfuse.shared.ui.addfeed.AddFeedContent
 import com.newsfuse.shared.ui.addfeed.AddFeedStrings
@@ -96,7 +97,7 @@ data class NewsFuseStrings(
 
 sealed interface NewsFuseRoute {
     data object NewsList : NewsFuseRoute
-    data class NewsDetail(val id: Int) : NewsFuseRoute
+    data class NewsDetail(val news: News) : NewsFuseRoute
     data object Feeds : NewsFuseRoute
     data object AddFeed : NewsFuseRoute
     data object About : NewsFuseRoute
@@ -220,7 +221,7 @@ fun NewsFuseApp(
                 onNewsItemClicked = { navigator.navigate(NewsFuseRoute.NewsDetail(it)) },
             )
             is NewsFuseRoute.NewsDetail -> NewsDetailContent(
-                newsDetail = news.firstOrNull { it.id == current.id },
+                newsDetail = current.news,
                 paddingValues = padding,
                 goToArticleText = strings.goToArticle,
                 openArticleIcon = { onClick ->
